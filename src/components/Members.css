@@ -1,0 +1,143 @@
+/**
+ * @fileoverview Team Members section styles.
+ * Responsive grid layout for team member cards with gradient avatars,
+ * hover lift effects, and "View Profile" link indicators.
+ */
+
+/* === Section Container === */
+.members {
+    background: var(--color-gray-50);
+}
+
+.members__header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+}
+
+.members__header .section-subtitle {
+    margin: 0 auto;
+}
+
+/* === Team Member Grid === */
+.members__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+}
+
+/* === Individual Member Card === */
+.member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-10) var(--space-6);
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    outline: none;
+}
+
+.member-card:hover,
+.member-card:focus-visible {
+    border-color: var(--color-yellow);
+    box-shadow: 0 8px 30px rgba(245, 197, 24, 0.12);
+    transform: translateY(-6px);
+}
+
+.member-card:focus-visible {
+    box-shadow: 0 0 0 3px var(--color-yellow-glow), 0 8px 30px rgba(245, 197, 24, 0.12);
+}
+
+/* === Avatar Placeholder === */
+.member-card__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transition: transform var(--transition-base);
+}
+
+.member-card:hover .member-card__avatar {
+    transform: scale(1.08);
+}
+
+.member-card__initials {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--color-white);
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* === Member Info === */
+.member-card__name {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: var(--space-1);
+}
+
+.member-card__role {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-yellow-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+}
+
+.member-card__tagline {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    line-height: 1.6;
+    margin-bottom: var(--space-5);
+}
+
+/* === View Profile Link === */
+.member-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-gray-400);
+    transition: color var(--transition-fast);
+}
+
+.member-card:hover .member-card__link {
+    color: var(--color-yellow);
+}
+
+.member-card__link svg {
+    transition: transform var(--transition-fast);
+}
+
+.member-card:hover .member-card__link svg {
+    transform: translateX(4px);
+}
+
+/* === Responsive === */
+
+@media (max-width: 1024px) {
+    .members__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .members__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .member-card {
+        padding: var(--space-8) var(--space-5);
+    }
+}

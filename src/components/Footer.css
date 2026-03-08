@@ -1,0 +1,184 @@
+/**
+ * @fileoverview Footer section styles.
+ * Professional multi-column footer with company info, quick links,
+ * contact details, social icons, and copyright notice.
+ */
+
+/* === Footer Container === */
+.footer {
+    background: var(--color-gray-900);
+    color: rgba(255, 255, 255, 0.6);
+    padding-top: var(--space-20);
+    padding-bottom: 0;
+}
+
+/* === Main Footer Grid === */
+.footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: var(--space-12);
+    padding-bottom: var(--space-16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* === Company Info Column === */
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+}
+
+/**
+ * Footer logo image styling.
+ * Uses a fixed height with auto width to preserve aspect ratio,
+ * matching the navbar logo but slightly smaller for the footer context.
+ */
+.footer__logo-img {
+    height: 40px;
+    width: auto;
+    border-radius: var(--border-radius-sm);
+    object-fit: contain;
+    transition: opacity var(--transition-fast);
+}
+
+.footer__logo-img:hover {
+    opacity: 0.85;
+}
+
+.footer__desc {
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+/* === Footer Column Headers === */
+.footer__column-title {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-6);
+}
+
+/* === Quick Links === */
+.footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer__link {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.5);
+    transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+    color: var(--color-yellow);
+}
+
+/* === Contact Info === */
+.footer__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.footer__contact-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--color-yellow);
+    margin-top: 2px;
+}
+
+/* === Social Media Icons === */
+.footer__social {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+.footer__social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__social-link:hover {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow-light);
+    color: var(--color-yellow);
+    transform: translateY(-2px);
+}
+
+.footer__social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* === Copyright Bar === */
+.footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6) 0;
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.footer__bottom-links {
+    display: flex;
+    gap: var(--space-6);
+}
+
+.footer__bottom-link {
+    color: rgba(255, 255, 255, 0.3);
+    transition: color var(--transition-fast);
+}
+
+.footer__bottom-link:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* === Responsive === */
+
+@media (max-width: 1024px) {
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-10);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        gap: var(--space-4);
+        text-align: center;
+    }
+}

@@ -1,0 +1,169 @@
+/**
+ * @fileoverview Company History section styles.
+ * Vertical timeline layout with alternating left/right milestone cards,
+ * fade-in entrance animations, and responsive collapse to single-column.
+ */
+
+/* === Section Container === */
+.history {
+    background: var(--color-white);
+}
+
+.history__header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+}
+
+.history__header .section-subtitle {
+    margin: 0 auto;
+}
+
+/* === Timeline Layout === */
+.history__timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-8) 0;
+}
+
+/**
+ * Vertical connecting line running down the center of the timeline.
+ * Uses a subtle gradient that fades at top and bottom for a polished look.
+ */
+.history__timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            var(--color-gray-200) 10%,
+            var(--color-gray-200) 90%,
+            transparent 100%);
+    transform: translateX(-50%);
+}
+
+/* === Timeline Entry === */
+.history__entry {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: var(--space-12);
+    /* Default: card on the left side */
+    padding-right: calc(50% + 40px);
+}
+
+/* Right-aligned entries flip the card to the other side */
+.history__entry--right {
+    padding-right: 0;
+    padding-left: calc(50% + 40px);
+    flex-direction: row-reverse;
+}
+
+.history__entry:last-child {
+    margin-bottom: 0;
+}
+
+/* === Year Marker (center axis) === */
+.history__year-marker {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    z-index: 2;
+}
+
+.history__year {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-yellow);
+    background: var(--color-yellow-light);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--border-radius-2xl);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/**
+ * Timeline dot — sits on the center line below the year badge.
+ * Uses a yellow fill with a subtle glow effect on hover.
+ */
+.history__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    border: 3px solid var(--color-white);
+    box-shadow: 0 0 0 3px var(--color-yellow-light);
+    transition: box-shadow var(--transition-base);
+}
+
+.history__entry:hover .history__dot {
+    box-shadow: 0 0 0 6px var(--color-yellow-glow);
+}
+
+/* === Milestone Card === */
+.history__card {
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-xl);
+    padding: var(--space-6) var(--space-8);
+    transition: all var(--transition-base);
+    width: 100%;
+}
+
+.history__card:hover {
+    border-color: var(--color-yellow);
+    box-shadow: 0 4px 20px rgba(245, 197, 24, 0.08);
+    transform: translateY(-2px);
+}
+
+.history__card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: var(--space-3);
+    line-height: 1.3;
+}
+
+.history__card-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    line-height: 1.7;
+}
+
+/* === Responsive === */
+
+@media (max-width: 768px) {
+
+    /**
+     * On mobile, collapse the timeline to a left-aligned single column.
+     * The connecting line shifts to the left edge and all cards stack
+     * in a linear flow regardless of their left/right assignment.
+     */
+    .history__timeline-line {
+        left: 16px;
+        transform: none;
+    }
+
+    .history__entry,
+    .history__entry--right {
+        padding-left: 52px;
+        padding-right: 0;
+        flex-direction: row;
+    }
+
+    .history__year-marker {
+        left: 16px;
+        transform: translateX(-50%);
+    }
+
+    .history__card {
+        padding: var(--space-4) var(--space-5);
+    }
+}

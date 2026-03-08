@@ -1,0 +1,223 @@
+/**
+ * @fileoverview Navbar styles.
+ * Fixed-position navigation bar with scroll-triggered background transition,
+ * responsive hamburger menu, company logo image, and yellow CTA accent button.
+ */
+
+/* === Navbar Container === */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    transition: background-color var(--transition-slow),
+        box-shadow var(--transition-slow),
+        backdrop-filter var(--transition-slow);
+}
+
+/* Scrolled state — solid background appears when page is scrolled */
+.navbar.scrolled {
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* === Inner Layout === */
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* === Logo === */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    z-index: 1001;
+    flex-shrink: 0;
+}
+
+/**
+ * Company logo image styling.
+ * Uses a fixed height with auto width to preserve the original aspect ratio.
+ * The border-radius adds a subtle rounded corner to match the design system.
+ */
+.navbar__logo-img {
+    height: 44px;
+    width: auto;
+    border-radius: var(--border-radius-sm);
+    object-fit: contain;
+    transition: opacity var(--transition-fast);
+}
+
+.navbar__logo:hover .navbar__logo-img {
+    opacity: 0.85;
+}
+
+/* === Desktop Navigation Links === */
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.navbar__link {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color var(--transition-fast);
+    position: relative;
+    white-space: nowrap;
+}
+
+.navbar__link:hover {
+    color: var(--color-white);
+}
+
+/* Hover underline effect */
+.navbar__link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-yellow);
+    transition: width var(--transition-base);
+}
+
+.navbar__link:hover::after {
+    width: 100%;
+}
+
+/* === CTA Button in Navbar === */
+.navbar__cta {
+    padding: var(--space-2) var(--space-6);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-black);
+    background: var(--color-yellow);
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.navbar__cta:hover {
+    background: var(--color-yellow-hover);
+    box-shadow: var(--shadow-yellow);
+    transform: translateY(-1px);
+}
+
+/* === Mobile Menu Toggle Button === */
+.navbar__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 28px;
+    padding: 4px 0;
+    z-index: 1001;
+    cursor: pointer;
+}
+
+.navbar__toggle-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--color-white);
+    border-radius: 2px;
+    transition: all var(--transition-base);
+    transform-origin: center;
+}
+
+/* Hamburger-to-X animation when menu is open */
+.navbar__toggle.open .navbar__toggle-bar:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar__toggle.open .navbar__toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar__toggle.open .navbar__toggle-bar:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* === Mobile Menu Overlay === */
+.navbar__mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    z-index: 999;
+}
+
+.navbar__mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.navbar__mobile-link {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--color-white);
+    transition: color var(--transition-fast);
+}
+
+.navbar__mobile-link:hover {
+    color: var(--color-yellow);
+}
+
+.navbar__mobile-cta {
+    padding: var(--space-3) var(--space-10);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-black);
+    background: var(--color-yellow);
+    border-radius: var(--border-radius-md);
+    margin-top: var(--space-4);
+    transition: all var(--transition-base);
+}
+
+.navbar__mobile-cta:hover {
+    background: var(--color-yellow-hover);
+    box-shadow: var(--shadow-yellow);
+}
+
+/* === Responsive: Tablet & Below === */
+@media (max-width: 768px) {
+
+    .navbar__links,
+    .navbar__cta {
+        display: none;
+    }
+
+    .navbar__toggle {
+        display: flex;
+    }
+
+    .navbar__mobile-menu {
+        display: flex;
+    }
+
+    /* Slightly smaller logo on mobile */
+    .navbar__logo-img {
+        height: 36px;
+    }
+}

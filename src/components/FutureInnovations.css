@@ -1,0 +1,176 @@
+/**
+ * @fileoverview Future Innovations section styles.
+ * Teaser section with glass-morphism cards indicating upcoming projects.
+ * Grid adjusted to 2 columns for 2 real upcoming initiatives.
+ */
+
+/* === Section Container === */
+.future {
+    background: var(--color-black);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ambient glow effect behind the cards */
+.future__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.future__header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+    position: relative;
+    z-index: 1;
+}
+
+.future__header .section-title {
+    color: var(--color-white);
+}
+
+.future__header .section-subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 auto;
+}
+
+/* === Placeholder Card Grid — 2 columns for 2 initiatives === */
+.future__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    position: relative;
+    z-index: 1;
+}
+
+/* === Individual Teaser Card === */
+.future__card {
+    position: relative;
+    padding: var(--space-8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius-xl);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(8px);
+    transition: all var(--transition-base);
+    overflow: hidden;
+}
+
+.future__card:hover {
+    border-color: rgba(245, 197, 24, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-4px);
+}
+
+/* Blur overlay — indicates content is not yet available */
+.future__card-blur {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(2px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.future__card-coming {
+    padding: var(--space-2) var(--space-5);
+    background: rgba(245, 197, 24, 0.15);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    border-radius: var(--border-radius-2xl);
+    color: var(--color-yellow);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Card wireframe placeholder content (behind the blur) */
+.future__card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.15);
+    font-size: var(--font-size-xl);
+}
+
+.future__card-subtitle {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(245, 197, 24, 0.2);
+    margin-bottom: var(--space-2);
+}
+
+.future__card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: var(--space-3);
+}
+
+.future__card-desc {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.1);
+    line-height: 1.6;
+}
+
+/* Decorative lines mimicking a wireframe */
+.future__card-lines {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.future__card-line {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.future__card-line:nth-child(2) {
+    width: 75%;
+}
+
+.future__card-line:nth-child(3) {
+    width: 50%;
+}
+
+/* === Bottom Call-to-Action === */
+.future__cta {
+    text-align: center;
+    margin-top: var(--space-12);
+    position: relative;
+    z-index: 1;
+}
+
+.future__cta-text {
+    font-size: var(--font-size-base);
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: var(--space-6);
+}
+
+/* === Responsive === */
+
+@media (max-width: 768px) {
+    .future__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .future__card {
+        padding: var(--space-6);
+    }
+}

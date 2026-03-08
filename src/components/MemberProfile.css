@@ -1,0 +1,304 @@
+/**
+ * @fileoverview Individual Member Profile page styles.
+ * Full-page layout with hero banner, biography, skills badges,
+ * portfolio cards, and social media link styling.
+ */
+
+/* === 404 Not Found Fallback === */
+.profile-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    gap: var(--space-4);
+    padding: var(--space-16) var(--container-padding);
+}
+
+.profile-not-found h2 {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-black);
+}
+
+.profile-not-found p {
+    font-size: var(--font-size-lg);
+    color: var(--color-gray-500);
+}
+
+/* === Back Navigation Button === */
+.profile__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    margin: calc(var(--navbar-height) + var(--space-6)) 0 0 var(--container-padding);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-gray-500);
+    background: var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    max-width: var(--container-max);
+}
+
+.profile__back:hover {
+    color: var(--color-black);
+    border-color: var(--color-gray-300);
+    background: var(--color-gray-200);
+}
+
+/* === Profile Hero Banner === */
+.profile__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) var(--container-padding) var(--space-10);
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.profile__avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.profile__initials {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--color-white);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.profile__name {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-black);
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.02em;
+}
+
+.profile__role {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-yellow-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* === Profile Content Container === */
+.profile__content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--container-padding) var(--space-16);
+}
+
+/* === Individual Section === */
+.profile__section {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-10);
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.profile__section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.profile__section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.profile__section-icon {
+    color: var(--color-yellow);
+    flex-shrink: 0;
+}
+
+.profile__section-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-black);
+}
+
+/* === Biography === */
+.profile__bio {
+    font-size: var(--font-size-base);
+    color: var(--color-gray-600);
+    line-height: 1.8;
+}
+
+/* === Expertise & Skills Badges === */
+.profile__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.profile__skill-badge {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-2xl);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-gray-700);
+    transition: all var(--transition-base);
+}
+
+.profile__skill-badge:hover {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow-light);
+    color: var(--color-black);
+}
+
+/* === Portfolio === */
+.profile__portfolio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.profile__project {
+    padding: var(--space-5) var(--space-6);
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-base);
+}
+
+.profile__project:hover {
+    border-color: var(--color-yellow);
+    box-shadow: 0 2px 12px rgba(245, 197, 24, 0.08);
+}
+
+.profile__project-name {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: var(--space-1);
+}
+
+.profile__project-role {
+    display: inline-block;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-yellow-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+}
+
+.profile__project-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    line-height: 1.7;
+}
+
+/* === Contact & Socials === */
+.profile__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.profile__contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-600);
+    transition: color var(--transition-fast);
+}
+
+.profile__contact-item:hover {
+    color: var(--color-yellow);
+}
+
+.profile__contact-item svg {
+    color: var(--color-yellow);
+    flex-shrink: 0;
+}
+
+/**
+ * Social media icon links.
+ * Displayed horizontally with a pill-shaped border and icon + label.
+ * Uses the brand's yellow accent color on hover.
+ */
+.profile__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.profile__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    background: var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-2xl);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-gray-600);
+    transition: all var(--transition-base);
+}
+
+.profile__social-link:hover {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow-light);
+    color: var(--color-black);
+}
+
+.profile__social-link svg {
+    flex-shrink: 0;
+}
+
+/* === Responsive === */
+
+@media (max-width: 768px) {
+    .profile__hero {
+        padding: var(--space-8) var(--container-padding);
+    }
+
+    .profile__avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .profile__initials {
+        font-size: var(--font-size-3xl);
+    }
+
+    .profile__name {
+        font-size: var(--font-size-2xl);
+    }
+
+    .profile__content {
+        padding: var(--space-8) var(--container-padding) var(--space-12);
+    }
+
+    .profile__section {
+        margin-bottom: var(--space-8);
+        padding-bottom: var(--space-8);
+    }
+
+    .profile__back {
+        margin-left: var(--container-padding);
+    }
+}
