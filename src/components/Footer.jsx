@@ -7,7 +7,7 @@
  * @module Footer
  */
 
-import albertLogo from '../assets/albert_inno_logo.jpg';
+import albertLogo from '../assets/albert_inno_logo_white.png';
 import './Footer.css';
 
 /**
@@ -155,7 +155,7 @@ function Footer() {
                             </div>
                             <div className="footer__contact-item">
                                 <MailIcon />
-                                <span>contact@albertinnovation.com</span>
+                                <span>albertinnovation.tech@gmail.com</span>
                             </div>
                             <div className="footer__contact-item">
                                 <PhoneIcon />

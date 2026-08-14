@@ -8,7 +8,7 @@
  * - Short biography
  * - Expertise & skills (visual badges)
  * - Portfolio (list of projects managed/contributed to)
- * - Personal contact & social links (Line, Facebook, Instagram)
+ * - Personal contact & social links (LinkedIn)
  *
  * Uses lucide-react for social media and contact icons.
  *
@@ -21,13 +21,14 @@ import {
     ArrowLeft,
     Mail,
     Phone,
-    Facebook,
-    Instagram,
-    MessageCircle,
+    Linkedin,
     Briefcase,
     Award,
     User,
 } from 'lucide-react';
+import ceoPhoto from '../assets/member-ceo-apichet.jpg';
+import cooPhoto from '../assets/member-coo-apiphol.png';
+import ctoPhoto from '../assets/member-cto-thanakorn.png';
 import './MemberProfile.css';
 
 /**
@@ -44,57 +45,15 @@ import './MemberProfile.css';
  * @type {Object<string, Object>}
  */
 const MEMBER_PROFILES = {
-    ceo: {
-        name: 'Thanawat Lertvilai',
-        role: 'Chief Executive Officer',
-        initials: 'TL',
-        gradientFrom: '#f5c518',
-        gradientTo: '#e0b400',
-        biography:
-            'Thanawat Lertvilai is the visionary founder and CEO of Albert Innovation, bringing a unique blend of engineering expertise and entrepreneurial mindset to the AI industry. With a deep background in computer vision and edge computing, Thanawat founded Albert Innovation with the conviction that advanced AI technology should be practical, deployable, and accessible to businesses of all sizes. His leadership philosophy centers on bridging the gap between academic research and real-world impact — ensuring every project delivers measurable value. Under his direction, Albert Innovation has successfully delivered two flagship products (HelmetSense and NPKSense) and established partnerships with leading institutions and enterprises across Thailand.',
-        expertise: [
-            'Business Strategy & Leadership',
-            'AI & Machine Learning',
-            'Computer Vision Systems',
-            'Edge Computing Architecture',
-            'Product Management',
-            'Stakeholder Communication',
-            'Project Quality Assurance',
-            'Partnership Development',
-        ],
-        portfolio: [
-            {
-                name: 'HelmetSense',
-                role: 'Project Lead & QA Director',
-                desc: 'Led the full product lifecycle from concept to pilot deployment at KMUTT and KMITL. Managed technical QA, client relations, and the PM Health Awards 2025 submission.',
-            },
-            {
-                name: 'NPKSense',
-                role: 'Business Lead & Technical Advisor',
-                desc: 'Secured the partnership with Siam Forestry (SCGP subsidiary), oversaw project scope definition, and provided engineering QA for the AI segmentation pipeline.',
-            },
-            {
-                name: 'Inline QC System (R&D)',
-                role: 'Strategic Planner',
-                desc: 'Leading the R&D initiative to expand NPKSense technology into continuous inline quality control for fertilizer manufacturing.',
-            },
-        ],
-        contact: {
-            email: 'thanawat@albertinnovation.com',
-            phone: '+66 (0) XX-XXX-XXXX',
-            line: '@thanawat_ai',
-            facebook: 'thanawat.lertvilai',
-            instagram: '@thanawat_ai',
-        },
-    },
     coo: {
-        name: 'Sirawit Pratoomsuwan',
+        name: 'Apiphol Suwanchaisakul',
         role: 'Chief Operating Officer',
-        initials: 'SP',
+        initials: 'AS',
+        photo: cooPhoto,
         gradientFrom: '#3b82f6',
         gradientTo: '#2563eb',
         biography:
-            'Sirawit Pratoomsuwan serves as the Chief Operating Officer of Albert Innovation, responsible for ensuring operational excellence across all company initiatives. With a strong foundation in strategic planning and business management, Sirawit brings structure and discipline to the fast-paced world of AI development. His working mindset revolves around creating scalable processes that enable the team to deliver complex AI projects on time and within scope. Sirawit\'s meticulous attention to detail in project management and his ability to coordinate cross-functional teams have been instrumental in the successful delivery of both HelmetSense and NPKSense.',
+            'Apiphol Suwanchaisakul serves as the Chief Operating Officer of Albert Innovation, responsible for ensuring operational excellence across all company initiatives. With a strong foundation in strategic planning and business management, Apiphol brings structure and discipline to the fast-paced world of AI development. Their working mindset revolves around creating scalable processes that enable the team to deliver complex AI projects on time and within scope. Apiphol\'s meticulous attention to detail in project management and their ability to coordinate cross-functional teams have been instrumental in the successful delivery of both HelmetSense and NPKSense.',
         expertise: [
             'Operations Management',
             'Strategic Planning',
@@ -123,54 +82,88 @@ const MEMBER_PROFILES = {
             },
         ],
         contact: {
-            email: 'sirawit@albertinnovation.com',
+            email: 'apiphol@albertinnovation.com',
             phone: '+66 (0) XX-XXX-XXXX',
-            line: '@sirawit_ops',
-            facebook: 'sirawit.pratoomsuwan',
-            instagram: '@sirawit_ops',
+            linkedin: 'https://linkedin.com/in/TEMPLATE',
         },
     },
-    cto: {
-        name: 'Kittipat Sudprasert',
-        role: 'Chief Technology Officer',
-        initials: 'KS',
-        gradientFrom: '#10b981',
-        gradientTo: '#059669',
+        ceo: {
+        name: 'Apichet Liawpirojh',
+        role: 'Chief Executive Officer',
+        initials: 'AL',
+        photo: ceoPhoto,
+        gradientFrom: '#f5c518',
+        gradientTo: '#e0b400',
         biography:
-            'Kittipat Sudprasert is the Chief Technology Officer at Albert Innovation, serving as the principal architect behind the company\'s AI and computer vision systems. With deep expertise in YOLO-based object detection, image segmentation, and edge deployment on platforms like Nvidia Jetson, Kittipat transforms complex research prototypes into production-ready systems. His engineering philosophy focuses on building reliable, maintainable AI pipelines that perform consistently in real-world conditions. Kittipat\'s hands-on technical leadership ensures that every model, API, and deployment pipeline meets rigorous quality standards before going live.',
+            'Apichet Liawpirojh is the visionary founder and CEO of Albert Innovation, bringing a unique blend of engineering expertise and entrepreneurial mindset to the AI industry. With a deep background in computer vision and edge computing, Apichet founded Albert Innovation with the conviction that advanced AI technology should be practical, deployable, and accessible to businesses of all sizes. Their leadership philosophy centers on bridging the gap between academic research and real-world impact — ensuring every project delivers measurable value. Under their direction, Albert Innovation has successfully delivered two flagship products (HelmetSense and NPKSense) and established partnerships with leading institutions and enterprises across Thailand.',
         expertise: [
-            'AI & Deep Learning',
-            'Computer Vision (YOLO, Segmentation)',
-            'Edge Computing (Nvidia Jetson)',
-            'Python & Backend Engineering',
-            'MLOps & Model Deployment',
-            'System Architecture',
-            'Performance Optimization',
-            'Technical Documentation',
+            'Business Strategy & Leadership',
+            'AI & Machine Learning',
+            'Computer Vision Systems',
+            'Edge Computing Architecture',
+            'Product Management',
+            'Stakeholder Communication',
+            'Project Quality Assurance',
+            'Partnership Development',
         ],
         portfolio: [
             {
                 name: 'HelmetSense',
-                role: 'Lead AI Engineer',
-                desc: 'Designed and implemented the complete AI pipeline — from YOLO model training and optimization to Jetson Nano deployment, OCR integration, and edge inference optimization.',
+                role: 'Project Lead & QA Director',
+                desc: 'Led the full product lifecycle from concept to pilot deployment at KMUTT and KMITL. Managed technical QA, client relations, and the PM Health Awards 2025 submission.',
             },
             {
                 name: 'NPKSense',
-                role: 'Lead Developer',
-                desc: 'Built the AI segmentation engine using YOLO segmentation models, developed the web application backend, and engineered the mobile camera integration for real-time analysis.',
+                role: 'Business Lead & Technical Advisor',
+                desc: 'Secured the partnership with Siam Forestry (SCGP subsidiary), oversaw project scope definition, and provided engineering QA for the AI segmentation pipeline.',
             },
             {
                 name: 'Inline QC System (R&D)',
-                role: 'Technical Architect',
-                desc: 'Designing the real-time conveyor belt inspection pipeline, adapting NPKSense segmentation models for continuous high-throughput manufacturing environments.',
+                role: 'Strategic Planner',
+                desc: 'Leading the R&D initiative to expand NPKSense technology into continuous inline quality control for fertilizer manufacturing.',
             },
         ],
         contact: {
-            email: 'kittipat@albertinnovation.com',
+            email: 'apichet@albertinnovation.com',
             phone: '+66 (0) XX-XXX-XXXX',
-            line: '@kittipat_tech',
-            facebook: 'kittipat.sudprasert',
-            instagram: '@kittipat_tech',
+            linkedin: 'https://www.linkedin.com/in/firmapichet/',
+        },
+    },
+    cto: {
+        name: 'Thanakorn Chareonlertkamol',
+        role: 'Full stack Software Engineer & Technical Architect',
+        initials: 'TC',
+        photo: ctoPhoto,
+        gradientFrom: '#10b981',
+        gradientTo: '#059669',
+        biography:
+            'Thanakorn Chareonlertkamol is the Full stack Software Engineer & Technical Architect at Albert Innovation, responsible for designing and building the company\'s web applications and AI-powered tools from front to back. With expertise spanning frontend interface design, backend architecture, and AI agent integration, Thanakorn turns product ideas into fully working systems — from HelmetSense\'s detection web app to Propliot, an AI agent that automates real estate listing posts on Facebook. Their engineering philosophy centers on building clean, maintainable full stack systems that are easy to extend and reliable in production. Thanakorn\'s hands-on technical leadership ensures every interface, API, and deployment meets a high bar for quality before going live.',
+        expertise: [
+            'Frontend Development',
+            'Backend Engineering',
+            'Full Stack Architecture',
+            'AI Agent Integration',
+            'API Design & Development',
+            'Database Design',
+            'System Architecture',
+            'Technical Documentation',
+        ],
+        portfolio: [
+            {
+                name: 'Propliot',
+                role: 'Fullstack Developer',
+                desc: 'Built an AI agent for real estate agents that automatically generates and publishes property sale listings to Facebook, streamlining the post-sale marketing workflow end to end.',
+            },
+            {
+                name: 'HelmetSense',
+                role: 'Fullstack Developer',
+                desc: 'Designed and built the web application end to end, covering both frontend interface design and backend architecture for managing detection data and pilot deployments.',
+            },
+        ],
+        contact: {
+            email: 't.chareonlertkamol@gmail.com',
+            phone: '+66 (0) 62-491-3982',
+            linkedin: 'https://www.linkedin.com/in/thanakornchareonlertkamol/',
         },
     },
 };
@@ -226,11 +219,17 @@ function MemberProfile() {
             <div className="profile__hero">
                 <div
                     className="profile__avatar"
-                    style={{
-                        background: `linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})`,
-                    }}
+                    style={
+                        member.photo
+                            ? undefined
+                            : { background: `linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})` }
+                    }
                 >
-                    <span className="profile__initials">{member.initials}</span>
+                    {member.photo ? (
+                        <img src={member.photo} alt={member.name} className="profile__avatar-img" />
+                    ) : (
+                        <span className="profile__initials">{member.initials}</span>
+                    )}
                 </div>
                 <h1 className="profile__name">{member.name}</h1>
                 <span className="profile__role">{member.role}</span>
@@ -301,40 +300,16 @@ function MemberProfile() {
 
                         {/* Social Media Links */}
                         <div className="profile__socials">
-                            {/* Line */}
+                            {/* LinkedIn */}
                             <a
-                                href={`https://line.me/ti/p/${member.contact.line}`}
+                                href={member.contact.linkedin}
                                 className="profile__social-link"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Line"
+                                aria-label="LinkedIn"
                             >
-                                <MessageCircle size={20} />
-                                <span>Line</span>
-                            </a>
-
-                            {/* Facebook */}
-                            <a
-                                href={`https://facebook.com/${member.contact.facebook}`}
-                                className="profile__social-link"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Facebook"
-                            >
-                                <Facebook size={20} />
-                                <span>Facebook</span>
-                            </a>
-
-                            {/* Instagram */}
-                            <a
-                                href={`https://instagram.com/${member.contact.instagram?.replace('@', '')}`}
-                                className="profile__social-link"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Instagram"
-                            >
-                                <Instagram size={20} />
-                                <span>Instagram</span>
+                                <Linkedin size={20} />
+                                <span>LinkedIn</span>
                             </a>
                         </div>
                     </div>

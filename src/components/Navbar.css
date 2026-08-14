@@ -2,6 +2,7 @@
  * @fileoverview Navbar styles.
  * Fixed-position navigation bar with scroll-triggered background transition,
  * responsive hamburger menu, company logo image, and yellow CTA accent button.
+ * Site default theme is dark, so the navbar's dark band is the common case.
  */
 
 /* === Navbar Container === */
@@ -50,9 +51,8 @@
  * The border-radius adds a subtle rounded corner to match the design system.
  */
 .navbar__logo-img {
-    height: 44px;
+    height: 64px;
     width: auto;
-    border-radius: var(--border-radius-sm);
     object-fit: contain;
     transition: opacity var(--transition-fast);
 }
@@ -95,6 +95,13 @@
 
 .navbar__link:hover::after {
     width: 100%;
+}
+
+/* === CTA + Theme Toggle Group === */
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
 }
 
 /* === CTA Button in Navbar === */
@@ -204,7 +211,7 @@
 @media (max-width: 768px) {
 
     .navbar__links,
-    .navbar__cta {
+    .navbar__actions {
         display: none;
     }
 
@@ -218,6 +225,6 @@
 
     /* Slightly smaller logo on mobile */
     .navbar__logo-img {
-        height: 36px;
+        height: 52px;
     }
 }

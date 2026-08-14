@@ -81,6 +81,50 @@
 
   /* Navbar height for offset calculations */
   --navbar-height: 72px;
+
+  /* === Semantic theme tokens (light, default) ===
+     Sections and cards read these instead of raw grays so the whole
+     site can flip to dark mode without per-component overrides. */
+  color-scheme: light;
+  --surface: var(--color-white);
+  --surface-alt: var(--color-gray-50);
+  --surface-chip: var(--color-gray-100);
+  --border-subtle: var(--color-gray-200);
+  --border-strong: var(--color-gray-300);
+  --text-primary: var(--color-black);
+  --text-secondary: var(--color-gray-600);
+  --text-tertiary: var(--color-gray-500);
+  --shadow-ambient: rgba(0, 0, 0, 0.12);
+}
+
+/* Explicit dark theme (toggled) and system-preference fallback share the
+   same token values so the result is identical either way. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #1a1a1a;
+  --surface-alt: #141414;
+  --surface-chip: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f5f5f5;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-tertiary: rgba(255, 255, 255, 0.56);
+  --shadow-ambient: rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface: #1a1a1a;
+    --surface-alt: #141414;
+    --surface-chip: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #f5f5f5;
+    --text-secondary: rgba(255, 255, 255, 0.72);
+    --text-tertiary: rgba(255, 255, 255, 0.56);
+    --shadow-ambient: rgba(0, 0, 0, 0.4);
+  }
 }
 
 /* === Global Reset & Base Styles === */
@@ -90,6 +134,13 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* Smooth, comfortable fade between light and dark rather than a hard cut */
+*,
+*::before,
+*::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 html {
@@ -104,8 +155,8 @@ body {
   font-family: var(--font-family);
   font-size: var(--font-size-base);
   line-height: 1.6;
-  color: var(--color-gray-900);
-  background-color: var(--color-white);
+  color: var(--text-primary);
+  background-color: var(--surface);
   overflow-x: hidden;
 }
 
@@ -166,13 +217,13 @@ button {
   font-size: var(--font-size-4xl);
   font-weight: 800;
   line-height: 1.2;
-  color: var(--color-black);
+  color: var(--text-primary);
   margin-bottom: var(--space-4);
 }
 
 .section-subtitle {
   font-size: var(--font-size-lg);
-  color: var(--color-gray-500);
+  color: var(--text-secondary);
   max-width: 640px;
   line-height: 1.7;
 }

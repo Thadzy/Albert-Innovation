@@ -1,0 +1,39 @@
+/**
+ * @fileoverview Theme toggle button styles.
+ * Lives on the navbar's permanently-dark band (transparent-over-hero or
+ * solid-black-when-scrolled), so its resting style is dark-surface
+ * regardless of the site-wide light/dark mode currently in effect.
+ */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.75);
+    transition: all var(--transition-base);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow-light);
+    color: var(--color-yellow);
+}
+
+.theme-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-yellow-glow);
+}
+
+/* Mobile overlay menu variant — larger tap target, sits inline with links */
+.theme-toggle--mobile {
+    width: 48px;
+    height: 48px;
+    margin-top: var(--space-2);
+}

@@ -6,7 +6,7 @@
 
 /* === Section Container === */
 .members {
-    background: var(--color-gray-50);
+    background: var(--surface-alt);
 }
 
 .members__header {
@@ -23,6 +23,11 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-8);
+    align-items: stretch;
+}
+
+.members__grid > * {
+    height: 100%;
 }
 
 /* === Individual Member Card === */
@@ -31,13 +36,16 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    width: 100%;
+    height: 100%;
     padding: var(--space-10) var(--space-6);
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-200);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--border-radius-xl);
     cursor: pointer;
     transition: all var(--transition-base);
     outline: none;
+    box-sizing: border-box;
 }
 
 .member-card:hover,
@@ -60,12 +68,21 @@
     align-items: center;
     justify-content: center;
     margin-bottom: var(--space-5);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    background: var(--color-white);
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--shadow-ambient);
     transition: transform var(--transition-base);
 }
 
 .member-card:hover .member-card__avatar {
     transform: scale(1.08);
+}
+
+.member-card__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
 }
 
 .member-card__initials {
@@ -80,7 +97,7 @@
 .member-card__name {
     font-size: var(--font-size-lg);
     font-weight: 700;
-    color: var(--color-black);
+    color: var(--text-primary);
     margin-bottom: var(--space-1);
 }
 
@@ -95,7 +112,7 @@
 
 .member-card__tagline {
     font-size: var(--font-size-sm);
-    color: var(--color-gray-500);
+    color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: var(--space-5);
 }
@@ -107,8 +124,10 @@
     gap: var(--space-2);
     font-size: var(--font-size-sm);
     font-weight: 600;
-    color: var(--color-gray-400);
+    color: var(--text-tertiary);
     transition: color var(--transition-fast);
+    margin-top: auto;
+    padding-top: var(--space-2);
 }
 
 .member-card:hover .member-card__link {
@@ -121,6 +140,49 @@
 
 .member-card:hover .member-card__link svg {
     transform: translateX(4px);
+}
+
+/* === Featured (CEO) card — desktop only, centered & larger === */
+@media (min-width: 1025px) {
+    .members__grid > *:nth-child(1) {
+        order: 2;
+        height: auto;
+        align-self: center;
+    }
+
+    .members__grid > *:nth-child(2) {
+        order: 1;
+    }
+
+    .members__grid > *:nth-child(3) {
+        order: 3;
+    }
+
+    .member-card--featured {
+        height: auto;
+        padding: var(--space-12) var(--space-8);
+        border-color: var(--color-yellow);
+        box-shadow: 0 10px 40px rgba(245, 197, 24, 0.16);
+        transform: translateY(-var(--space-4));
+    }
+
+    .member-card--featured:hover {
+        transform: translateY(calc(-6px - var(--space-4)));
+    }
+
+    .member-card--featured .member-card__avatar {
+        width: 128px;
+        height: 128px;
+        margin-bottom: var(--space-6);
+    }
+
+    .member-card--featured .member-card__name {
+        font-size: var(--font-size-xl);
+    }
+
+    .member-card--featured .member-card__initials {
+        font-size: var(--font-size-3xl);
+    }
 }
 
 /* === Responsive === */

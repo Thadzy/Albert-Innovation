@@ -1,9 +1,24 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="description" content="Albert Innovation - Pioneering practical AI and Edge Computing solutions for safety, agriculture, and beyond. Explore HelmetSense, NPK-Sense, and our R&D pipeline." />
     <meta name="keywords" content="AI, Edge Computing, Computer Vision, HelmetSense, NPK-Sense, YOLO, Nvidia Jetson, Albert Innovation" />
     <meta name="author" content="Albert Innovation" />

@@ -9,6 +9,9 @@
 
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ceoPhoto from '../assets/member-ceo-apichet.jpg';
+import cooPhoto from '../assets/member-coo-apiphol.png';
+import ctoPhoto from '../assets/member-cto-thanakorn.png';
 import './Members.css';
 
 /**
@@ -22,28 +25,32 @@ import './Members.css';
 const TEAM_MEMBERS = [
     {
         id: 'ceo',
-        name: 'Thanawat Lertvilai',
+        name: 'Apichet Liawpirojh',
         role: 'Chief Executive Officer',
         tagline: 'Visionary leader driving AI innovation from research to deployment',
-        initials: 'TL',
+        initials: 'AL',
+        photo: ceoPhoto,
         gradientFrom: '#f5c518',
         gradientTo: '#e0b400',
+        featured: true,
     },
     {
         id: 'coo',
-        name: 'Sirawit Pratoomsuwan',
+        name: 'Apiphol Suwanchaisakul',
         role: 'Chief Operating Officer',
         tagline: 'Operations strategist ensuring project excellence and delivery',
-        initials: 'SP',
+        initials: 'AS',
+        photo: cooPhoto,
         gradientFrom: '#3b82f6',
         gradientTo: '#2563eb',
     },
     {
         id: 'cto',
-        name: 'Kittipat Sudprasert',
-        role: 'Chief Technology Officer',
-        tagline: 'Technical architect behind our Edge AI and Computer Vision systems',
-        initials: 'KS',
+        name: 'Thanakorn Chareonlertkamol',
+        role: 'Full stack Software Engineer & Technical Architect',
+        tagline: 'Full stack architect building our web applications and AI-powered tools',
+        initials: 'TC',
+        photo: ctoPhoto,
         gradientFrom: '#10b981',
         gradientTo: '#059669',
     },
@@ -84,21 +91,27 @@ function MemberCard({ member }) {
 
     return (
         <div
-            className="member-card"
+            className={`member-card${member.featured ? ' member-card--featured' : ''}`}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
             role="button"
             tabIndex={0}
             aria-label={`View ${member.name}'s profile`}
         >
-            {/* Avatar placeholder with gradient background and initials */}
+            {/* Avatar — profile photo on a white backing, falls back to gradient initials */}
             <div
                 className="member-card__avatar"
-                style={{
-                    background: `linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})`,
-                }}
+                style={
+                    member.photo
+                        ? undefined
+                        : { background: `linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})` }
+                }
             >
-                <span className="member-card__initials">{member.initials}</span>
+                {member.photo ? (
+                    <img src={member.photo} alt={member.name} className="member-card__avatar-img" />
+                ) : (
+                    <span className="member-card__initials">{member.initials}</span>
+                )}
             </div>
 
             <h3 className="member-card__name">{member.name}</h3>

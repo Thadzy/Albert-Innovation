@@ -9,7 +9,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import albertLogo from '../assets/albert_inno_logo.jpg';
+import albertLogo from '../assets/albert_inno_logo_white.png';
+import ThemeToggle from './ThemeToggle';
 import './Navbar.css';
 
 /**
@@ -131,14 +132,17 @@ function Navbar() {
           ))}
         </div>
 
-        {/* Desktop CTA Button */}
-        <a
-          href="#contact"
-          className="navbar__cta"
-          onClick={(e) => handleNavClick(e, '#contact')}
-        >
-          Contact Us
-        </a>
+        {/* Desktop CTA + Theme Toggle */}
+        <div className="navbar__actions">
+          <ThemeToggle />
+          <a
+            href="#contact"
+            className="navbar__cta"
+            onClick={(e) => handleNavClick(e, '#contact')}
+          >
+            Contact Us
+          </a>
+        </div>
 
         {/* Mobile Hamburger Toggle */}
         <button
@@ -171,6 +175,7 @@ function Navbar() {
           >
             Contact Us
           </a>
+          <ThemeToggle className="theme-toggle--mobile" />
         </div>
       </div>
     </nav>

@@ -36,10 +36,10 @@
 /**
  * Footer logo image styling.
  * Uses a fixed height with auto width to preserve aspect ratio,
- * matching the navbar logo but slightly smaller for the footer context.
+ * matching the navbar logo size.
  */
 .footer__logo-img {
-    height: 40px;
+    height: 64px;
     width: auto;
     border-radius: var(--border-radius-sm);
     object-fit: contain;

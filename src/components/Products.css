@@ -7,7 +7,7 @@
 
 /* === Section Container === */
 .products {
-    background: var(--color-gray-50);
+    background: var(--surface-alt);
 }
 
 .products__header {
@@ -140,14 +140,14 @@
 .product-card__title {
     font-size: var(--font-size-3xl);
     font-weight: 800;
-    color: var(--color-black);
+    color: var(--text-primary);
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
 
 .product-card__desc {
     font-size: var(--font-size-base);
-    color: var(--color-gray-500);
+    color: var(--text-secondary);
     line-height: 1.7;
 }
 
@@ -163,8 +163,8 @@
     align-items: flex-start;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-200);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--border-radius-md);
     transition: all var(--transition-base);
 }
@@ -194,7 +194,7 @@
 
 .product-card__feature-text {
     font-size: var(--font-size-sm);
-    color: var(--color-gray-700);
+    color: var(--text-primary);
     line-height: 1.5;
 }
 
